@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10DGT — Your Digital Playground</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #fff9f0;
+    color: #2d1b4e;
+    overflow-x: hidden;
+  }
+
+  .carnival-strip {
+    height: 6px;
+    background: linear-gradient(90deg, #ff6bb5, #4d96ff, #6bcb77);
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background: linear-gradient(160deg, #fff0e8 0%, #ffe8f0 30%, #f0e8ff 60%, #e8f4ff 100%);
+    overflow: hidden;
+  }
+  .hero-bg-shapes {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .hero-bg-shapes .shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+  .hero-bg-shapes .shape:nth-child(1) {
+    width: 400px; height: 400px; background: #ff6b6b;
+    top: -100px; left: -100px;
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero-bg-shapes .shape:nth-child(2) {
+    width: 300px; height: 300px; background: #ffd93d;
+    bottom: -50px; right: -50px;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+  .hero-bg-shapes .shape:nth-child(3) {
+    width: 200px; height: 200px; background: #6bcb77;
+    top: 50%; left: 80%;
+    animation: float 7s ease-in-out infinite 1s;
+  }
+  .hero-bg-shapes .shape:nth-child(4) {
+    width: 150px; height: 150px; background: #4d96ff;
+    top: 20%; left: 10%;
+    animation: float 9s ease-in-out infinite 0.5s;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(5deg); }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(45,27,78,0.08);
+    padding: 0.5rem 1.4rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #ff6bb5;
+    letter-spacing: 1px;
+  }
+  .hero-badge span { color: #2d1b4e; }
+
+  .hero h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(3rem, 9vw, 6rem);
+    line-height: 1.05;
+    color: #2d1b4e;
+    margin-bottom: 0.3rem;
+  }
+  .hero h1 .pop {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6b6b, #ff6bb5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero h1 .pop2 {
+    display: inline-block;
+    background: linear-gradient(135deg, #4d96ff, #6bcb77);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-tagline {
+    font-size: 1.25rem;
+    color: #5a4a7a;
+    max-width: 650px;
+    margin: 0.5rem auto 2rem;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .hero-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: linear-gradient(135deg, #ff6b6b, #ff6bb5);
+    color: #fff;
+    border: none;
+    padding: 1rem 2.5rem; border-radius: 50px;
+    font-size: 1.1rem; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    transition: 0.25s;
+    box-shadow: 0 4px 25px rgba(255,107,107,0.3);
+    font-family: 'Nunito', sans-serif;
+  }
+  .hero-btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 8px 40px rgba(255,107,107,0.4); }
+
+  .hero-btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: #fff;
+    color: #2d1b4e;
+    border: 3px solid #e8dff5;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.25s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .hero-btn-outline:hover { border-color: #ff6bb5; transform: translateY(-4px); }
+
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    color: #5a4a7a;
+    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(12px); } }
+
+  .section {
+    padding: 5rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    margin-bottom: 0.5rem;
+    text-align: center;
+    color: #2d1b4e;
+  }
+  .section-sub {
+    text-align: center;
+    color: #7a6a9a;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ffd93d, #ff6bb5, #4d96ff, transparent);
+    opacity: 0.4;
+  }
+
+  .tutorial-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    margin: 0 auto;
+    max-width: 900px;
+    box-shadow: 0 4px 30px rgba(45,27,78,0.04);
+    border: 2px solid rgba(45,27,78,0.04);
+    text-align: center;
+  }
+  .tutorial-card h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    margin-bottom: 1rem;
+    color: #2d1b4e;
+  }
+  .tutorial-card h2 .hl {
+    background: linear-gradient(135deg, #4d96ff, #6bcb77);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .emoji-big { font-size: 3rem; margin-bottom: 0.5rem; }
+
+  /* === LIVE WEBSITE BUILDER === */
+  .web-builder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .web-editor-layout {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    max-width: 900px;
+    align-items: stretch;
+  }
+  .web-editor-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .web-editor-panel label {
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #2d1b4e;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .web-editor-panel label .lang-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+    color: #fff;
+  }
+  .web-editor-panel label .lang-tag.html { background: #e44d26; }
+  .web-editor-panel label .lang-tag.css { background: #264de4; }
+  .web-editor-panel textarea {
+    flex: 1;
+    min-height: 220px;
+    border: 2px solid #e8dff5;
+    border-radius: 12px;
+    padding: 0.8rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: #2d1b4e;
+    background: #faf8ff;
+    resize: vertical;
+    outline: none;
+    transition: 0.2s;
+    line-height: 1.5;
+    tab-size: 2;
+  }
+  .web-editor-panel textarea:focus {
+    border-color: #4d96ff;
+    box-shadow: 0 0 0 3px rgba(77,150,255,0.1);
+  }
+  .web-preview-wrap {
+    width: 100%;
+    max-width: 900px;
+    border: 2px solid #e8dff5;
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .web-preview-bar {
+    background: #f0e8ff;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #7a6a9a;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-bottom: 1px solid #e8dff5;
+  }
+  .web-preview-bar .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #6bcb77;
+  }
+  .web-preview-bar .dot:nth-child(2) { background: #ffd93d; }
+  .web-preview-bar .dot:nth-child(3) { background: #ff6b6b; }
+  #webPreview {
+    width: 100%;
+    min-height: 220px;
+    border: none;
+  }
+  .web-step-guide {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0.5rem 0;
+  }
+  .web-step-btn {
+    background: #f0e8ff;
+    border: 2px solid #e8dff5;
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #2d1b4e;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .web-step-btn:hover { background: #e0d0ff; transform: scale(1.05); }
+  .web-step-btn.active { background: #4d96ff; border-color: #4d96ff; color: #fff; }
+  .web-step-desc {
+    font-size: 0.9rem;
+    color: #7a6a9a;
+    max-width: 600px;
+    text-align: center;
+    line-height: 1.5;
+    min-height: 2.5rem;
+    font-weight: 600;
+  }
+  .web-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .game-btn {
+    background: linear-gradient(135deg, #6bcb77, #4da85a);
+    color: #fff;
+    border: none;
+    padding: 0.7rem 2rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: 0.2s;
+    box-shadow: 0 4px 20px rgba(107,203,119,0.3);
+  }
+  .game-btn:hover { transform: translateY(-2px); }
+  .game-btn.secondary {
+    background: #f0e8ff;
+    color: #2d1b4e;
+    box-shadow: none;
+  }
+  .game-btn.secondary:hover { background: #e0d0ff; transform: translateY(-2px); }
+
+  /* === PRICE BOARD === */
+  .price-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    max-width: 900px;
+    margin: 2rem auto 0;
+  }
+  .price-item {
+    background: #fff;
+    border: 2px solid rgba(45,27,78,0.04);
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 4px 20px rgba(45,27,78,0.04);
+  }
+  .price-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(45,27,78,0.08);
+    border-color: #ffd93d;
+  }
+  .price-item .big-icon { font-size: 2.4rem; margin-bottom: 0.4rem; }
+  .price-item h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    color: #2d1b4e;
+    margin-bottom: 0.2rem;
+  }
+  .price-item p {
+    font-size: 0.82rem;
+    color: #7a6a9a;
+    line-height: 1.4;
+  }
+
+  .cta-section {
+    text-align: center;
+    padding: 5rem 1.5rem;
+    background: linear-gradient(160deg, #ff6b6b, #ff6bb5, #9b6bff);
+    color: #fff;
+  }
+  .cta-section h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin-bottom: 0.8rem;
+  }
+  .cta-section p {
+    opacity: 0.9;
+    max-width: 550px;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .cta-btn {
+    background: #fff;
+    color: #ff6bb5;
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: 0.25s;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+  }
+  .cta-btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 8px 50px rgba(0,0,0,0.2); }
+
+  .footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: #2d1b4e;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+  }
+  .footer strong { color: rgba(255,255,255,0.7); }
+
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  .confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+  .confetti-piece { position: absolute; width: 10px; height: 10px; top: -10px; animation: confettiFall linear forwards; }
+  @keyframes confettiFall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 10000;
+    background: rgba(45,27,78,0.5);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+  }
+  .modal-overlay.open .modal-box { transform: scale(1); }
+  .modal-icon { font-size: 3.5rem; margin-bottom: 0.8rem; }
+  .modal-box h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.5rem;
+    color: #2d1b4e;
+    margin-bottom: 0.5rem;
+  }
+  .modal-box p {
+    color: #7a6a9a;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .modal-btn {
+    background: linear-gradient(135deg, #ff6b6b, #ff6bb5);
+    color: #fff; border: none;
+    padding: 0.8rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 20px rgba(255,107,107,0.2);
+    font-family: 'Nunito', sans-serif;
+  }
+  .modal-btn:hover { transform: translateY(-3px); }
+
+
+
+  @media (max-width: 700px) {
+    .web-editor-layout { flex-direction: column; }
+    .web-editor-panel textarea { min-height: 140px; }
+    #webPreview { min-height: 140px; }
+  }
+  @media (max-width: 600px) {
+    .price-board { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="carnival-strip"></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">&#127881; NPGHS &bull; Year 10 <span>Digital Technologies</span></div>
+    <h1>This is <span class="pop">Year 10</span><br><span class="pop2">Digital Technologies</span></h1>
+    <p class="hero-tagline">&#127918; Design games. Code in Python. Build websites. Edit images. This is where you stop using tech and start <strong>making it</strong>.</p>
+    <div class="hero-actions">
+      <a href="#website-builder" class="hero-btn">&#128187; Build a Site Now!</a>
+    </div>
+  </div>
+  <a href="#website-builder" class="scroll-indicator">
+    <span>Start building!</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TOPICS -->
+<section class="section fade-in" id="carousel">
+  <h2 class="section-title">&#127904; What You'll Do in <span style="color:#ff6bb5;">10DGT</span></h2>
+  <p class="section-sub">Every unit is hands-on. You don't just learn — you <strong>build</strong>.</p>
+  <div class="price-board" id="priceBoard"></div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- LIVE WEBSITE BUILDER -->
+<section class="section fade-in" id="website-builder">
+  <div class="tutorial-card">
+    <div class="emoji-big">&#128187;</div>
+    <h2>&#127760; Build Your <span class="hl">First Website</span> Right Now</h2>
+    <p style="color:#7a6a9a;margin-bottom:0.5rem;font-weight:600;">Learn HTML &amp; CSS step by step. <strong>You type the code</strong> — see the result instantly!</p>
+
+    <div class="web-step-guide" id="stepGuide">
+      <button class="web-step-btn active" data-step="0">&#9312; HTML Body</button>
+      <button class="web-step-btn" data-step="1">&#9313; Headings</button>
+      <button class="web-step-btn" data-step="2">&#9314; Paragraphs</button>
+      <button class="web-step-btn" data-step="3">&#9315; CSS Colours</button>
+      <button class="web-step-btn" data-step="4">&#9316; CSS Fonts</button>
+    </div>
+    <div class="web-step-desc" id="stepDesc"></div>
+
+    <div class="web-builder">
+      <div class="web-editor-layout">
+        <div class="web-editor-panel">
+          <label><span class="lang-tag html">HTML</span> <span style="font-weight:400;color:#aaa;font-size:0.7rem;">— try editing!</span></label>
+          <textarea id="htmlEditor" spellcheck="false"></textarea>
+        </div>
+        <div class="web-editor-panel">
+          <label><span class="lang-tag css">CSS</span> <span style="font-weight:400;color:#aaa;font-size:0.7rem;">— style it!</span></label>
+          <textarea id="cssEditor" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div style="margin-top: 0.6rem; width: 100%; max-width: 900px;">
+        <div class="web-preview-wrap">
+          <div class="web-preview-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            &#127760; Live Preview
+          </div>
+          <iframe id="webPreview" style="background:#fff;"></iframe>
+        </div>
+      </div>
+      <div class="web-actions" style="margin-top: 0.6rem;">
+        <button class="game-btn" id="resetWebBtn">&#128260; Reset Step</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<div class="section-divider"></div>
+
+<!-- CTA -->
+<section class="cta-section fade-in">
+  <h2>&#127881; Ready to Join the Fun?</h2>
+  <p>Python, GDevelop, HTML, CSS, image editing, pixel art — this is the subject where you actually <strong>make things</strong> that matter.</p>
+  <button class="cta-btn" onclick="openModal()">&#127775; I Want In!</button>
+  <p style="margin-top:2rem;opacity:0.5;font-size:0.85rem;">NPGHS &bull; Year 10 &bull; Digital Technologies</p>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-icon">&#127881;</div>
+    <h3>This sounds like your kind of ride?</h3>
+    <p>Just pick <strong>10DGT</strong> in your options! You'll build games, code in Python, design websites, and more. See you there!</p>
+    <button class="modal-btn" onclick="closeModal()">Heck yeah! &#128170;</button>
+  </div>
+</div>
+
+<div class="carnival-strip"></div>
+<div class="footer">
+  <strong>10 Digital Technologies</strong> &bull; New Plymouth Girls' High School 
+</div>
+
+<script>
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+  confetti();
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+// ===== INTERSECTION OBSERVER =====
+const observer = new IntersectionObserver(e => {
+  e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ===== CONFETTI =====
+function confetti() {
+  const c = document.createElement('div'); c.className = 'confetti-container';
+  document.body.appendChild(c);
+  const colors = ['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#ff6bb5','#9b6bff','#ffb830'];
+  for (let i = 0; i < 100; i++) {
+    const p = document.createElement('div'); p.className = 'confetti-piece';
+    p.style.left = Math.random()*100+'%';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.width = (Math.random()*8+5)+'px'; p.style.height = (Math.random()*8+5)+'px';
+    p.style.borderRadius = Math.random()>0.5?'50%':'0';
+    p.style.animationDuration = (Math.random()*2+1.5)+'s';
+    p.style.animationDelay = (Math.random()*0.5)+'s';
+    c.appendChild(p);
+  }
+  setTimeout(() => c.remove(), 4000);
+}
+
+
+// ===== LIVE WEBSITE BUILDER =====
+var stepDescriptions = [
+  "In the <strong>HTML editor</strong> (left panel), type <code>&lt;body&gt;</code> and <code>&lt;/body&gt;</code>. Everything you see on a webpage goes between these two tags. Now type something <strong>between</strong> them — a greeting, your name, anything! Watch the preview update live as you type.",
+  "Add a <strong>heading</strong> by typing <code>&lt;h1&gt;Your Title&lt;/h1&gt;</code> inside the body. <code>&lt;h1&gt;</code> is the main heading — big and bold. Try <code>&lt;h2&gt;</code> too for a smaller sub-heading underneath!",
+  "Add a <strong>paragraph</strong> with <code>&lt;p&gt;Your text here&lt;/p&gt;</code>. Paragraphs hold most of your written content. Try writing a sentence about what you want to learn in 10DGT!",
+  "Now for <strong>CSS</strong>! In the <strong>CSS editor</strong> (right panel), type: <code>body { background: lightblue; }</code>. This changes the background colour. Try <code>pink</code>, <code>yellow</code>, or <code>lightgreen</code>!",
+  "Style your headings too! In the CSS editor, add: <code>h1 { color: blue; font-family: Arial; font-size: 36px; }</code>. Try styling <code>h2</code> and <code>p</code> with different colours like <code>red</code>, <code>purple</code>, or <code>darkblue</code>! For <code>font-family</code> you can choose: <code>Arial</code>, <code>Verdana</code>, <code>Georgia</code>, <code>Courier New</code>, <code>Impact</code>, or <code>Comic Sans MS</code>. For <code>font-size</code> try numbers like <code>24px</code>, <code>48px</code>, or <code>16px</code>."
+];
+
+const htmlEditor = document.getElementById('htmlEditor');
+const cssEditor = document.getElementById('cssEditor');
+const webPreview = document.getElementById('webPreview');
+const stepDesc = document.getElementById('stepDesc');
+let currentStep = 0;
+
+function buildFullPage(html, css) {
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><style>' + css + '</style></head>' + html + '</html>';
+}
+
+function updatePreview(html, css) {
+  webPreview.srcdoc = buildFullPage(html, css);
+}
+
+function loadStep(index) {
+  currentStep = index;
+  stepDesc.innerHTML = stepDescriptions[index];
+  document.querySelectorAll('.web-step-btn').forEach(function(btn, i) {
+    btn.classList.toggle('active', i === index);
+  });
+}
+
+document.querySelectorAll('.web-step-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    loadStep(parseInt(btn.dataset.step));
+  });
+});
+
+document.getElementById('resetWebBtn').addEventListener('click', function() {
+  htmlEditor.value = '';
+  cssEditor.value = '';
+  updatePreview('', '');
+});
+
+function doAutoUpdate() {
+  updatePreview(htmlEditor.value, cssEditor.value);
+}
+htmlEditor.addEventListener('input', doAutoUpdate);
+cssEditor.addEventListener('input', doAutoUpdate);
+
+loadStep(0);
+
+// ===== CODE GAME =====
+
+const topics = [
+  { icon: '&#129302;', title: 'Python', desc: 'Code real apps. Learn variables, loops, conditionals, and functions.' },
+  { icon: '&#127912;', title: 'Image Creation', desc: 'Design, edit, composite, and create pixel art like a pro.' },
+  { icon: '&#127760;', title: 'Web Design', desc: 'HTML, CSS, GitHub — build and launch your own site.' },
+  { icon: '&#128083;', title: 'CS Concepts', desc: 'Binary, HEX, ASCII, error detection, sorting algorithms.' },
+  { icon: '&#127918;', title: 'Game Dev', desc: 'Make platformers in GDevelop. Publish on itch.io!' },
+  { icon: '&#127912;', title: 'Green Screen', desc: 'Shoot and composite yourself into any scene or adventure!' },
+  { icon: '&#128200;', title: 'Innovator', desc: 'Your idea, your project, your prototype. Research, design, build.' },
+];
+const priceBoard = document.getElementById('priceBoard');
+topics.forEach(t => {
+  const div = document.createElement('div');
+  div.className = 'price-item';
+  div.innerHTML = `<div class="big-icon">${t.icon}</div><h3>${t.title}</h3><p>${t.desc}</p>`;
+  priceBoard.appendChild(div);
+});
+
+
+</script>
+</body>
+</html>
